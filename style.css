@@ -1,0 +1,504 @@
+:root {
+    /* Main colors */
+    --primary: #0078D4;
+    --primary-dark: #106EBE;
+    --primary-light: #E5F0FA;
+    
+    /* Background colors */
+    --bg-main: #FFFFFF;
+    --bg-secondary: #FAF9F8;
+    --bg-hover: #F3F2F1;
+    
+    /* Text colors */
+    --text-primary: #323130;
+    --text-secondary: #605E5C;
+    --text-muted: #A19F9D;
+    
+    /* Accent colors */
+    --accent-red: #E81123;
+    --accent-green: #107C10;
+    --accent-yellow: #FDB813;
+    
+    /* Border colors */
+    --border-light: #EDEBE9;
+    --border-medium: #C8C6C4;
+    
+    /* Shadow */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+    
+    --header-height: 48px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: calc(100vh - var(--header-height));
+    background-color: var(--bg-main);
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-light);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-profile {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+
+.nav-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-items li {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.nav-items li:hover {
+    background-color: var(--bg-hover);
+}
+
+.nav-items li.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.main-content {
+    flex: 1;
+    padding: 24px 40px;
+    overflow-y: auto;
+    background-color: var(--bg-main);
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+}
+
+.date {
+    color: var(--text-secondary);
+    margin: 8px 0;
+}
+
+.add-task-input {
+    background: var(--bg-main);
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    margin-bottom: 20px;
+}
+
+.add-task-input input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    color: var(--text-primary);
+}
+
+.add-task-input input::placeholder {
+    color: var(--text-muted);
+}
+
+.tasks-list .task {
+    background: var(--bg-main);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.task:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-medium);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--bg-main);
+  border-radius: 8px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  margin: 20px auto;
+  position: relative;
+  animation: fadeIn 0.4s ease-out;
+  box-shadow: var(--shadow-md);
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  color: #718096;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: #2d3748;
+}
+
+.modal-content label {
+  font-weight: 600;
+  color: #4a5568;
+  margin-top: 15px;
+  display: block;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #E1DFDD;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 16px; /* Prevents iOS zoom on focus */
+  transition: border-color 0.3s ease;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 8px 16px;
+  margin-top: 20px;
+  background: var(--primary);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-content button:hover {
+  background: var(--primary-dark);
+}
+
+/* Task priority colors */
+.task.priority-high {
+    border-left: 3px solid var(--accent-red);
+}
+
+.task.priority-medium {
+    border-left: 3px solid var(--accent-yellow);
+}
+
+.task.priority-low {
+    border-left: 3px solid var(--accent-green);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media Queries */
+@media (min-width: 768px) {
+  .board {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .column {
+    flex: 1;
+    min-width: 300px;
+    max-width: calc(50% - 20px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .board {
+    flex-wrap: nowrap;
+    padding: 30px;
+  }
+
+  .column {
+    max-width: none;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .task:hover {
+    transform: none;
+  }
+
+  .task:active {
+    background: #f0f0f0;
+  }
+
+  .add-task:active {
+    opacity: 0.8;
+  }
+}
+
+/* Small screen adjustments */
+@media (max-width: 360px) {
+  body {
+    padding: 10px 5px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+  }
+
+  .column h3 {
+    font-size: 1rem;
+  }
+
+  .task h4 {
+    font-size: 0.9rem;
+  }
+
+  .task small {
+    font-size: 0.8rem;
+  }
+}
+
+/* Fix for landscape mode on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding: 5px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+    margin: 5px 0;
+  }
+
+  .board {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .column {
+    min-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+}
+  
+
+  .task {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .add-task:active,
+  .task:active {
+    transform: scale(0.98);
+  }
+
+
+/* Add iPad/tablet specific styles */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .board {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .column {
+    flex: 0 1 calc(50% - 15px);
+    min-width: 0;
+  }
+}
+
+/* Add landscape orientation styles */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .board {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .column {
+    padding: 10px;
+  }
+
+  .task {
+    margin: 8px 0;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .board {
+    height: calc(100vh - 80px);
+    padding: 10px;
+  }
+
+  .column {
+    padding: 12px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.app-header {
+    height: var(--header-height);
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.app-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 6px 12px;
+    gap: 8px;
+    width: 300px;
+}
+
+.header-search input {
+    background: none;
+    border: none;
+    color: white;
+    width: 100%;
+}
+
+.header-search input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-icon {
+    background: none;
+    border: none;
+    color: white;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 50%;
+}
+
+.header-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .header-search {
+        display: none;
+    }
+    
+    .app-title {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HoraCerta</title>
+    <link rel="stylesheet" href="/home/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-header">
+        <div class="header-left">
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="app-title">HoraCerta</h1>
+        </div>
+        <div class="header-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Pesquisar">
+        </div>
+        <div class="header-right">
+            <button class="header-icon"><i class="fas fa-cog"></i></button>
+            <button class="header-icon"><i class="fas fa-bell"></i></button>
+            <button class="header-icon user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+                <span>Meu Dia</span>
+            </div>
+            <ul class="nav-items">
+                <li class="active"><i class="fas fa-sun"></i> Meu Dia</li>
+                <li><i class="fas fa-star"></i> Importante</li>
+                <li><i class="fas fa-calendar"></i> Planeado</li>
+                <li><i class="fas fa-home"></i> Tarefas</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <h1><i class="fas fa-sun"></i> Meu Dia</h1>
+                <p class="date">Segunda-feira, 12 Fevereiro</p>
+            </header>
+
+            <div class="tasks-container">
+                <div class="add-task-input">
+                    <i class="fas fa-plus"></i>
+                    <input type="text" placeholder="Adicionar uma tarefa" onclick="openModal('afazer')">
+                </div>
+
+                <div class="tasks-list">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Adicionar Nova Tarefa</h2>
+            <form id="taskForm">
+                <label>Título *</label>
+                <input type="text" id="taskTitle" required>
+
+                <label>Descrição</label>
+                <textarea id="taskDesc"></textarea>
+
+                <label>Dia</label>
+                <input type="date" id="taskDay">
+
+                <label>Hora</label>
+                <input type="time" id="taskTime">
+
+                <input type="hidden" id="targetColumn">
+                <button type="submit">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/home/script.js"></script>
+</body>
+</html>
